@@ -3,16 +3,15 @@
 #include <stddef.h>
 #include <stdio.h>
 
-void mat_print(Mat m) {
-    for (size_t i = 0; i < m.rows; i++) {
-        for (size_t j = 0; j < m.cols; j++) {
-            printf(" %f", m.data[i * m.cols + j]);
-        }
-        printf("\n");
+void mat_fun(Mat m, float (*fun)(void))
+{
+    for (size_t i = 0; i < m.rows * m.cols; i++) {
+        m.data[i] = fun();
     }
 }
 
-void mat_mul(Mat c, Mat a, Mat b) {
+void mat_mul(Mat c, Mat a, Mat b)
+{
     for (size_t i = 0; i < c.rows; i++) {
         for (size_t j = 0; j < c.cols; j++) {
             uint32_t c_inx = i * c.cols + j;
@@ -21,5 +20,15 @@ void mat_mul(Mat c, Mat a, Mat b) {
                 c.data[c_inx] += a.data[i * a.cols + k] * b.data[k * b.cols + j]; 
             }
         }
+    }
+}
+
+void mat_print(Mat m)
+{
+    for (size_t i = 0; i < m.rows; i++) {
+        for (size_t j = 0; j < m.cols; j++) {
+            printf(" %6.2f", m.data[i * m.cols + j]);
+        }
+        printf("\n");
     }
 }
